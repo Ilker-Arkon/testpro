@@ -205,7 +205,7 @@ function LoadingSpinner({ className = "h-3.5 w-3.5" }: { className?: string }) {
 }
 
 export default function TestCenter() {
-  const backendUrl = "http://localhost:5173";
+  const backendUrl = "http://localhost:5173";  // App-Werkstatt dev server (TestPro runs on :5174)
   const [selectedCat, setSelectedCat] = useState<TestCategory>(initialCategories[0]);
   const [viewMode, setViewMode] = useState<"preview" | "terminal">("preview");
 
