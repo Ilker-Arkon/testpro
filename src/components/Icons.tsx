@@ -218,6 +218,13 @@ export const IconAlert = (p: IconProps) => (
   </svg>
 );
 
+export const IconSend = (p: IconProps) => (
+  <svg {...base} {...p}>
+    <path d="M22 2 11 13" />
+    <path d="m22 2-7 20-4-9-9-4 20-7Z" />
+  </svg>
+);
+
 export const IconRefresh = (p: IconProps) => (
   <svg {...base} {...p}>
     <path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67" />

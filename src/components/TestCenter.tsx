@@ -9,6 +9,7 @@ import {
   IconAlert,
   IconRefresh,
   IconChart,
+  IconSend,
 } from "./Icons";
 
 type TestStatus = "active" | "missing";
@@ -888,10 +889,39 @@ export default function TestCenter() {
             )}
           </div>
 
-          {/* Footer info row */}
-          <div className="border-t border-white/5 pt-3 mt-4 flex items-center justify-between text-[10px] text-slate-500">
-            <span>Letzter globaler Check: {lastCheck}</span>
-            <span>Status: {testStatus.toUpperCase()}</span>
+          {/* Footer: Status + Send to AI */}
+          <div className="border-t border-white/5 pt-3 mt-4 space-y-2">
+            <div className="flex items-center justify-between text-[10px] text-slate-500">
+              <span>Letzter Check: {lastCheck} · Status: {testStatus.toUpperCase()}</span>
+            </div>
+            {/* Send to Workshop / Claude AI */}
+            <button
+              onClick={async () => {
+                try {
+                  const res = await fetch(`${backendUrl}/__toolkit/tests/report`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                      suite: selectedCat.suiteKey,
+                      output: terminalOutput,
+                      status: testStatus,
+                    }),
+                  });
+                  if (res.ok) {
+                    const data = await res.json();
+                    setTerminalOutput(prev => [...prev, '', `📋 Report gespeichert: ${data.path}`]);
+                    setViewMode('terminal');
+                  }
+                } catch (err) {
+                  console.error('Report save failed:', err);
+                }
+              }}
+              disabled={terminalOutput.length === 0}
+              className="w-full glass-active rounded-xl py-2 text-xs font-semibold text-lilac-soft transition hover:brightness-110 disabled:opacity-30 flex items-center justify-center gap-1.5"
+            >
+              <IconSend className="h-3 w-3" />
+              An Claude/KI senden → _AUDIT/TEST_REPORTS/
+            </button>
           </div>
 
         </section>
